@@ -2,7 +2,7 @@
 """Ghost Beat's page on owimahn.de, one WordPress Custom HTML block: web/site/build.py FWSC UPLOADS_URL/ OUT [GITHUB_URL]"""
 import sys, re, base64, hashlib, html, pathlib
 fw, url, out = sys.argv[1:4]; gh = sys.argv[4] if len(sys.argv) > 4 else ""
-here = pathlib.Path(__file__).parent; b = here.parent.parent / "base" / "web"
+here = pathlib.Path(__file__).resolve().parent; b = here.parent.parent / "base" / "web"
 strip = lambda s: re.sub(r"^import .*?;\n", "", re.sub(r"^export\s+", "", s, flags=re.M), flags=re.M)
 js = "".join(strip((b / f).read_text()) + "\n" for f in ("fm1ports.js", "fm1pkg.js", "fm1ota.js")) + (here / "installer.js").read_text().replace("{{SHA}}", hashlib.sha256(open(fw, "rb").read()).hexdigest())
 S = [("Start", "switch it on", "The name and the version. Any key skips it."),
