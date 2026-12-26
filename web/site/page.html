@@ -1,0 +1,138 @@
+<style>
+#gb{--b:#82dcff;--m:#4ba3cc;--d:#1a5270;--k:#000307;--w:#e4f9ff;box-sizing:border-box;width:min(900px,calc(100vw - 32px));background:var(--k);color:var(--b);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;text-align:left;padding:32px}
+#gb *{box-sizing:border-box}
+#gb p,#gb li,#gb td,#gb th,#gb label{font:inherit;color:inherit;letter-spacing:0}
+#gb p{margin:0 0 14px;max-width:66ch}
+#gb h2,#gb h3{font-family:inherit;color:var(--w);letter-spacing:0;text-transform:none;line-height:1.2;font-weight:400;border:0;background:none;padding:0}
+#gb h2{font-size:27px;margin:44px 0 14px;padding:20px 0 0;border-top:1px solid var(--m)}
+#gb h3{font-size:19px;margin:26px 0 8px}
+#gb .gb-name{font-size:clamp(40px,8vw,64px);line-height:1;margin:0 0 20px;padding:0;border:0;font-weight:200}
+#gb .gb-name span{background:var(--b);color:var(--k);padding:0 .16em}
+#gb ol,#gb ul{margin:0 0 16px;padding:0 0 0 22px;max-width:66ch;border:0;background:none}
+#gb ol{list-style:decimal outside}#gb ul{list-style:disc outside}
+#gb li{margin:0 0 6px;padding:0;border:0;background:none;text-indent:0}#gb li::before{content:none}
+#gb b,#gb strong{font-weight:600;color:var(--w)}
+#gb a{color:var(--w);text-decoration:underline;text-underline-offset:2px;border:0;background:none;font-weight:inherit}
+#gb .lead{font-size:20px;line-height:1.45;color:var(--w)}
+#gb .small{font-size:14px}
+#gb .gb-nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:0;margin:0;list-style:none;max-width:none}#gb .gb-nav li{margin:0;list-style:none}
+#gb .gb-box{border:1px solid var(--b);padding:24px;margin:0 0 18px}
+#gb button{font:600 16px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:none;letter-spacing:0;background:var(--b);color:var(--k);border:1px solid var(--b);border-radius:0;padding:13px 22px;min-height:44px;cursor:pointer;box-shadow:none;text-shadow:none;width:auto;height:auto}
+#gb button:disabled{background:none;color:var(--m);border-color:var(--m);cursor:default}
+#gb button.plain{background:none;color:var(--b)}
+#gb :focus-visible{outline:2px solid var(--w);outline-offset:3px}
+#gb progress{display:block;width:100%;height:10px;margin:18px 0 10px;accent-color:var(--b)}
+#gb #gb-status{min-height:1.55em;margin:0}
+#gb #gb-alert{margin:8px 0 0;font-weight:600;color:var(--w)}#gb #gb-alert:empty,#gb #gb-log:empty{display:none}
+#gb #gb-count{margin:14px 0 0;color:var(--w)}
+#gb #gb-log{font:12px/1.4 Menlo,Consolas,monospace;white-space:pre-wrap;max-height:11em;overflow:auto;background:none;border:1px solid var(--d);color:var(--b);padding:8px;margin:14px 0 0}
+#gb .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#gb .gb-port{display:flex;gap:12px;align-items:center;margin:0 0 8px}
+#gb [hidden]{display:none!important}
+#gb .gb-screens{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:30px 20px;margin:20px 0 0;padding:0;list-style:none;max-width:none}
+#gb .gb-screens li{list-style:none;margin:0;font-size:15px;line-height:1.45}
+#gb .gb-pic{display:block;width:100%;aspect-ratio:1;border:1px solid var(--d);background:var(--k) url({{SHEET}}) 0 0/400% 400%;margin:0 0 10px}
+#gb .gb-screens b{display:block;font-size:18px;font-weight:400}
+#gb .gb-key{display:inline-block;background:var(--b);color:var(--k);padding:1px 7px;margin:3px 0 6px;font-weight:600;font-size:14px}
+#gb table{width:100%;border-collapse:collapse;margin:0 0 18px;border:0;font-size:15px;background:none}
+#gb th,#gb td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border:0;border-bottom:1px solid var(--d);background:none}
+#gb th{font-weight:600;color:var(--w);width:32%}
+#gb dialog{max-width:460px;width:calc(100vw - 32px);border:1px solid var(--b);padding:24px;background:var(--k);color:var(--b)}
+#gb dialog::backdrop{background:rgba(0,3,7,.8)}#gb dialog h3{margin:0 0 12px}
+#gb .opt{display:flex;gap:10px;align-items:flex-start}#gb .opt input{margin:4px 0 0;width:20px;height:20px;flex:none}
+#gb .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end;margin:20px 0 0}
+#gb input[type=file]{font:inherit;font-size:14px;max-width:100%;color:inherit;margin:6px 0;border:0;background:none;padding:0;width:auto}
+@media(max-width:600px){#gb{padding:20px 16px}#gb .gb-screens{grid-template-columns:1fr 1fr;gap:22px 12px}#gb .gb-box{padding:16px}#gb th{width:40%}}
+</style>
+<div id="gb" lang="en" data-fw="{{FW}}">
+<p class="gb-name" role="heading" aria-level="2">Ghost <span>Beat</span></p>
+<p class="lead">Ghost Beat is a firmware for the M-VAVE FM-1 synthesizer: a step sequencer in which every step has its own chance. 64 instruments for minimal and experimental music, each with its own grid and its own length. Install it right here, from your browser.</p>
+<ul class="gb-nav"><li><a href="#gb-inst">Install</a></li><li><a href="#gb-screens">All screens</a></li><li><a href="#gb-start">First beat</a></li><li><a href="#gb-keys">All controls</a></li><li><a href="#gb-back">Back to the original</a></li><li><a href="#gb-dl">Downloads and licences</a></li></ul>
+<h2 id="gb-inst">Install</h2>
+<p>You need an M-VAVE FM-1 (not the SMK-37), a USB cable that carries data, and a computer with Chrome or Edge.</p>
+<ol>
+<li><strong>Back up your work first.</strong> Presets, projects and samples of the firmware you have now can be lost when you install. Save them with that firmware's own backup.</li>
+<li>Charge the FM-1. If it runs a stock firmware older than V15, bring it to V15 or newer with <a href="https://www.m-vave.com/download" target="_blank" rel="noopener">M-VAVE's updater</a> first.</li>
+<li>Switch the FM-1 on, connect it straight to the computer, and close other programs that use MIDI.</li>
+<li>Press “Install Ghost Beat” and allow the browser to use MIDI devices.</li>
+</ol>
+<div class="gb-box">
+<p><strong>Ghost Beat v0.03</strong>, early test version</p>
+<p><button type="button" id="gb-go" disabled>Install Ghost Beat</button></p>
+<p class="small">Don't unplug the cable or switch the FM-1 off until it says “Done” here. This can take a few minutes.</p>
+<label class="sr" for="gb-bar">Progress</label>
+<progress id="gb-bar" max="100" value="0"></progress>
+<p id="gb-status" role="status">The installer needs JavaScript.</p>
+<p id="gb-alert" role="alert"></p>
+<div id="gb-portpick" hidden>
+<h3>Does your computer call the FM-1 something else?</h3>
+<p class="small">Some computers show it under another device's name. If it is in this list, press “Try” next to it.</p>
+<div id="gb-portlist"></div>
+<p id="gb-pickstatus" role="status"></p>
+</div>
+<pre id="gb-log"></pre>
+<p id="gb-count" hidden></p>
+</div>
+<p class="small">Ghost Beat is an early test version and can have bugs. You install it at your own risk, without any warranty. It has nothing to do with M-VAVE. Its patterns are kept where <a href="https://owimahn.de/om-1/">OM-1</a> and <a href="https://owimahn.de/om-2/">OM-2</a> store nothing.</p>
+<h3>If something gets stuck</h3>
+<ul>
+<li><strong>The installation stops:</strong> unplug the cable, plug it in again and press “Install Ghost Beat” once more. The FM-1 waits in its update mode until then.</li>
+<li><strong>Nothing works any more:</strong> hold REC while you switch it on and open <a href="https://thefirmwarehub.com/tools/rescue/" target="_blank" rel="noopener">The Firmware Hub's rescue page</a>.</li>
+</ul>
+<h2 id="gb-screens">All screens, and how to get there</h2>
+<p>HOME always brings you back to the steps. On SOUND, ENVELOPE, LFO, FX, TIME, GHOST and GLOBAL, turning SELECT leads on to the next settings screen.</p>
+<ul class="gb-screens">{{SCREENS}}</ul>
+<h2 id="gb-start">First beat</h2>
+<ol>
+<li>Press PLAY: demo pattern 1 runs. Hold HOME for the eight patterns; there are demos on 1 to 4: straight, triplets, quintuplets, uneven lengths.</li>
+<li>Choose an empty pattern with the white keys 5 to 8 and press HOME.</li>
+<li>The white keys are the steps 1 to 16. A new step comes with a 90 percent chance. Press again to remove it.</li>
+<li>Hold a step's key and turn KNOB 1 to 4: note, velocity, chance, repeats.</li>
+<li>PRESETS picks the group, ALGORITHM the instrument. The first eight black keys do that too.</li>
+<li>Press ARP for the grid and the length of this instrument.</li>
+</ol>
+<h3>Triplets and quintuplets</h3>
+<p>Every instrument runs on its own grid. For one full bar set STEPS to 12 at 1/8T, 16 at 1/16, 20 at 1/16Q (quintuplets) or 24 at 1/16T. Any other length drifts against the rest.</p>
+<h3>Saving and resetting</h3>
+<p>SAVE keeps the pattern at once; it also saves by itself as soon as it is quiet. Hold SAVE to reset: the instrument first, its group after a good two seconds. <strong>After four seconds everything is as new:</strong> the demos are back on 1 to 4, patterns 5 to 8 are empty, and your own patterns are gone.</p>
+<h2 id="gb-keys">All controls</h2>
+<table>
+<tr><th scope="row">White keys</th><td>Steps 1 to 16 on HOME, TIME and GHOST; notes everywhere else and while recording</td></tr>
+<tr><th scope="row">Black keys</th><td>On those screens: 1 to 8 instrument, 9 mute, 10 solo, 11 held: every step plays for certain</td></tr>
+<tr><th scope="row">PRESETS, ALGORITHM</th><td>Group, instrument</td></tr>
+<tr><th scope="row">SELECT</th><td>Moves along the steps; on a settings screen, the next screen</td></tr>
+<tr><th scope="row">KNOB 1 to 4</th><td>The four values at the bottom of the screen. On an empty step they change all steps of the instrument (ALL)</td></tr>
+<tr><th scope="row">HOME</th><td>Steps; hold: patterns</td></tr>
+<tr><th scope="row">SEQ</th><td>One instrument large; hold: mix</td></tr>
+<tr><th scope="row">ARP</th><td>Grid and length; again: ghost</td></tr>
+<tr><th scope="row">SEL, ENV, LFO, FX, GLO</th><td>Sound, envelope, Perlin noise, echo and space, global</td></tr>
+<tr><th scope="row">EDIT</th><td>Sets or removes the step; hold: copy, paste, undo and more</td></tr>
+<tr><th scope="row">PLAY</th><td>Start and stop</td></tr>
+<tr><th scope="row">REC</th><td>Record what you play; hold 1.6 seconds: clear the instrument; 3.2 seconds: clear the pattern</td></tr>
+<tr><th scope="row">SAVE</th><td>Save; hold: reset</td></tr>
+<tr><th scope="row">OCT − and OCT +</th><td>Steps 1 to 16 and 17 to 32, or the octave; both together: frames per second and load</td></tr>
+</table>
+<h2 id="gb-back">Back to the original</h2>
+<p>You can put M-VAVE's firmware back at any time. Ghost Beat's patterns and settings can be lost when you do.</p>
+<ol>
+<li>Download M-VAVE's file: <a href="https://yms-file-store.oss-cn-hongkong.aliyuncs.com/software/firmware/FM-1.fwsc">FM-1.fwsc</a></li>
+<li><label for="gb-stockfile">Choose the file you downloaded:</label><br><input type="file" id="gb-stockfile" accept=".fwsc"></li>
+<li>Connect the FM-1 over USB and press the button. The progress shows in the installer above.</li>
+</ol>
+<p><button type="button" id="gb-stockgo" disabled>Install the original firmware</button></p>
+<p id="gb-stockstatus" role="status"></p>
+<h2 id="gb-dl">Downloads and licences</h2>
+<ul>
+<li><a href="{{FW}}">Firmware Ghost Beat v0.03</a> (ZIP with the .fwsc file, 0.3 MB)</li>
+<li><a href="{{SRC}}">Source code Ghost Beat v0.03</a> (ZIP, 0.1 MB)</li>
+</ul>
+{{GITHUB}}
+<p class="small">Ghost Beat by Owi Mahn (MIT). Underneath work <a href="https://github.com/charlesvestal/fm1-base" target="_blank" rel="noopener">fm1-base</a> by Charles Vestal and <a href="https://github.com/hugelton/felucca-bsp" target="_blank" rel="noopener">felucca-bsp</a> by Leo Kuroshita, Hügelton Instruments (both MPL-2.0). The screen's start-up values come from <a href="https://github.com/jakehandy/h1" target="_blank" rel="noopener">h1</a> by Jake Handy (MIT). The installer on this page is made from fm1-base's (MPL-2.0); its source is in the ZIP above, folder web/site. M-VAVE and FM-1 are trademarks of their owners.</p>
+<dialog id="gb-confirm" aria-labelledby="gb-confirmh"><form method="dialog">
+<h3 id="gb-confirmh">Before you install</h3>
+<p>Installing can delete what is stored on the FM-1.</p>
+<p class="opt"><input type="checkbox" id="gb-bakok"><label for="gb-bakok">I have backed up my work, or I don't need any of it.</label></p>
+<p>While it is being written, the FM-1 shows UPDATING or stays dark. Don't unplug the cable or switch it off until it says “Done” here.</p>
+<div class="row"><button type="submit" class="plain" value="cancel">Cancel</button><button type="submit" id="gb-confirmgo" value="go" disabled>Install</button></div>
+</form></dialog>
+</div>
