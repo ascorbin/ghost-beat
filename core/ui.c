@@ -571,11 +571,9 @@ static void patterns(void)
 }
 static void splash(void)
 {
-    int i;
-    for (i = 0; i < 9; i++) g_h(24, 60 + i * 5, 192, i == 0 || i == 8 ? BG : BG);
     frame(20, 40, 200, 150, 8, 6);
-    g_text("GHOST", 121, 66, 5, LIT, 1);
-    g_fill(47, 116, 147, 47, BLUE); g_text("BEAT", 121, 122, 5, BG, 1);
+    g_text("GHOST", 120, 91, 2.5f, LIT, 1);
+    g_fill(83, 117, 72, 24, BLUE); g_text("BEAT", 119, 121, 2.5f, BG, 1);
     g_text("FM-1", 24, 204, 1, MID, 0); g_text(GB_SHOWN, 120, 204, 1, MID, 1); g_text("OWI MAHN", 217, 204, 1, MID, 2);
 }
 
@@ -668,7 +666,7 @@ static void toggle(void)
 static void press(int k, int held)
 {
     if (page == SPLASH) skip();
-    if (k == 0) { if (held) leave(MIXP); else open(page == NOTES ? TIME : NOTES); }
+    if (k == 0) { if (held) leave(MIXP); else leave(NOTES); }
     else if (k == 1) { if (held) { pat_at = gb_cur; leave(PATS); } else open(HOME); }
     else if (page == TOOLS) open(HOME);
     else if (held) { open(TOOLS); pick = -1; }
@@ -757,7 +755,7 @@ void gb_button(int b, int dn)
     case B_ENV_: leave(ENV); break;
     case B_LFO_: leave(LFO); break;
     case B_FX_: leave(FX); break;
-    case B_ARP_: leave(GHOSTP); break;
+    case B_ARP_: open(page == TIME ? GHOSTP : TIME); break;
     case B_GLO_: leave(GLO); break;
     case B_PLAY_: if (eng_playing()) { eng_play(0); rec = 0; } else { eng_seed(now); eng_play(1); } break;
     case B_OCTDN_: case B_OCTUP_: k = b == B_OCTUP_ ? 1 : -1;
@@ -877,7 +875,7 @@ void gb_master(int pct)
 }
 uint32_t gb_button_leds(void)
 {
-    static const uint8_t PB[16] = {B_HOME_, B_SEQ_, B_SEL_, B_ENV_, B_LFO_, B_FX_, B_SEQ_, B_ARP_, B_GLO_, B_GLO_, B_GLO_, B_GLO_, B_SEQ_, B_EDIT_, B_HOME_, B_HOME_};
+    static const uint8_t PB[16] = {B_HOME_, B_SEQ_, B_SEL_, B_ENV_, B_LFO_, B_FX_, B_ARP_, B_ARP_, B_GLO_, B_GLO_, B_GLO_, B_GLO_, B_SEQ_, B_EDIT_, B_HOME_, B_HOME_};
     return 1u << PB[page] | (eng_playing() ? 1u << B_PLAY_ : 0) | (rec ? 1u << B_REC_ : 0);
 }
 uint32_t gb_key_leds(void)

@@ -30,14 +30,14 @@ int main(void)
     keyt(BK[3]); keyt(WK[1]); OK(cnt(3) == 1, "black key 4: instrument 4");
     gb_encoder(E_PRESET, 4); go(20); keyt(WK[2]); OK(cnt(8 + 3) == 1, "PRESETS: the next group");
     /* time */
-    tap(B_SEQ_); tap(B_SEQ_); gb_encoder(E_K1, 1); OK(P->l[11].div == 5, "SEQ twice, KNOB 1: quintuplets"); gb_encoder(E_K1, -2); OK(P->l[11].div == 3, "triplets");
+    tap(B_ARP_); gb_encoder(E_K1, 1); OK(P->l[11].div == 5, "ARP, KNOB 1: quintuplets"); gb_encoder(E_K1, -2); OK(P->l[11].div == 3, "triplets");
     gb_encoder(E_K2, -4); OK(P->l[11].len == 12, "KNOB 2: how many steps"); gb_encoder(E_K3, 4); OK(cnt(11) == 5, "KNOB 3: so many hits");
     { int a[5], m = 0, mx = 0, mn = 99; for (k = 0; k < 12; k++) if (P->s[11][k].vel) a[m++] = k; for (i = 0; i < 5; i++) { int d = (a[(i + 1) % 5] - a[i] + 12) % 12; if (d > mx) mx = d; if (d < mn) mn = d; } OK(mx - mn <= 1, "as even as they go"); }
     { St q = P->s[11][2]; (void)q; k = 0; for (i = 0; i < 12; i++) k = k * 2 + (P->s[11][i].vel != 0); gb_encoder(E_K4, 1); u = 0; for (i = 0; i < 12; i++) u = u * 2 + (P->s[11][i].vel != 0); OK(u == (k >> 1 | (k & 1) << 11), "KNOB 4 turns them round"); }
     tap(B_HOME_); gb_encoder(E_SELECT, 3); keyt(WK[13]); OK(cnt(11) == 5, "no step past the end");
     /* pages */
     tap(B_SEL_); i = P->l[11].p[1]; gb_encoder(E_K2, 3); OK(P->l[11].p[1] == i + 6, "SEL: the sound"); gb_encoder(E_SELECT, 1); gb_encoder(E_SELECT, 1); gb_encoder(E_K1, 5); OK(P->g.nr[1] == 58, "SELECT leads on to the LFO, its RATE is the group's");
-    tap(B_ARP_); gb_encoder(E_K2, 5); OK(P->l[11].gh[1] == 10, "ARP: the ghosts");
+    tap(B_ARP_); tap(B_ARP_); gb_encoder(E_K2, 5); OK(P->l[11].gh[1] == 10, "ARP twice: the ghosts");
     tap(B_GLO_); i = P->g.tempo; gb_encoder(E_K1, 3); OK(P->g.tempo == i + 3, "GLO: the tempo");
     /* notes and recording */
     gb_encoder(E_PRESET, 1); gb_encoder(E_PRESET, 1); gb_encoder(E_PRESET, 1); tap(B_SEQ_); peak = 0; keyt(WK[3]); go(60); OK(peak > 100000 && cnt(35) == 0, "SEQ: the keys play");

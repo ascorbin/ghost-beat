@@ -7,7 +7,7 @@ Firmware für den M-VAVE FM-1 von Owi Mahn: ein Step-Sequencer für minimale und
 - Der LFO ist ein Feld aus Perlin-Noise: Zeit in der einen, die 8 Instrumente einer Gruppe in der anderen Richtung
 - Keine Animationen, alle Werte bewegen sich mit Ease
 
-Status: v0.01, im Simulator geprüft, noch nicht auf einem echten FM-1.
+Status: v0.02, im Simulator geprüft, noch nicht auf einem echten FM-1.
 
 ## Bauen
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Ghost Beat v0.01 zum Spielen</title>
+<html lang="de"><head><meta charset="utf-8"><title>Ghost Beat v0.02 zum Spielen</title>
 <meta name="claude:search" content="Spielbare Fassung der Synthesizer-Firmware Ghost Beat für den M-Vave FM-1 im Browser: Step-Sequencer mit 64 Instrumenten in 8 Gruppen, Wahrscheinlichkeit je Schritt, Triolen und Quintolen, Perlin-Noise als LFO. Hellblaue dünne Linien auf Schwarz, Drehregler, Tasten, Klaviatur.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&display=swap">
@@ -23,7 +23,7 @@ canvas{width:100%;aspect-ratio:1;image-rendering:pixelated;display:block;border:
 dl{display:grid;grid-template-columns:minmax(0,15ch) minmax(0,1fr);gap:0 16px;margin:0}dt,dd{margin:0;padding:6px 0;border-bottom:1px solid var(--d)}dt{color:#e4f9ff}
 @media(max-width:640px){main{padding:10px}#dev{grid-template-columns:minmax(0,1fr);padding:8px}#ks{height:120px}#bt button{font-size:12px}dl{grid-template-columns:minmax(0,11ch) minmax(0,1fr)}}
 </style></head><body><main>
-<h1>Ghost Beat v0.01 zum Spielen</h1><p>Derselbe Code wie in der Firmware. Auf den Bildschirm tippen, dann PLAY.</p>
+<h1>Ghost Beat v0.02 zum Spielen</h1><p>Derselbe Code wie in der Firmware. Auf den Bildschirm tippen, dann PLAY.</p>
 <div id="dev"><div style="position:relative"><canvas id="lcd" width="240" height="240" aria-label="Bildschirm von Ghost Beat"></canvas><button id="go">Ton einschalten</button></div>
 <div><div id="kn"></div><div id="bt"></div></div><div id="ks" aria-label="Klaviatur F3 bis G5"></div></div>
 <h2>Schritte</h2><dl>
@@ -33,11 +33,11 @@ dl{display:grid;grid-template-columns:minmax(0,15ch) minmax(0,1fr);gap:0 16px;ma
 <dt>Schwarze Tasten</dt><dd>1 bis 8 Instrument, 9 Mute, 10 Solo, 11 halten: alles kommt sicher (FILL)</dd>
 <dt>PRESETS, ALGORITHM</dt><dd>Gruppe, Instrument</dd>
 <dt>SEQ</dt><dd>Eine Spur groß. Die Tasten spielen Töne, REC nimmt auf.</dd>
-<dt>SEQ noch einmal</dt><dd>Raster (T Triolen, Q Quintolen, S Septolen), Länge, gleichmäßig verteilte Schläge, Verschieben</dd></dl>
+<dt>ARP</dt><dd>TIME: Raster (T Triolen, Q Quintolen, S Septolen), Länge, gleichmäßig verteilte Schläge, Verschieben</dd></dl>
 <h2>Klang und Zufall</h2><dl>
 <dt>SEL, ENV, FX</dt><dd>Klang, Hüllkurve, Echo und Raum</dd>
 <dt>LFO</dt><dd>Perlin-Noise. Die 8 Instrumente einer Gruppe sind 8 Layer im selben Feld. SPREAD 0: alle bewegen sich gleich.</dd>
-<dt>ARP</dt><dd>GHOST: Wahrscheinlichkeit der ganzen Spur, leise Geisterschläge, Tonhöhe und Timing locker</dd>
+<dt>ARP noch einmal</dt><dd>GHOST: Wahrscheinlichkeit der ganzen Spur, leise Geisterschläge, Tonhöhe und Timing locker</dd>
 <dt>GLO</dt><dd>Tempo, Swing, Filter, Pump. SELECT blättert weiter: Raum, Tonleiter, System</dd></dl>
 <h2>Halten</h2><dl>
 <dt>HOME</dt><dd>Acht Patterns, 1 bis 4 sind Demos: gerade, Triolen, Quintolen, ungleiche Längen. EDIT kopiert ins nächste freie.</dd>
