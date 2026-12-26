@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Ghost Beat
  * Description: The Ghost Beat page with its screens, the installer for the M-VAVE FM-1 and a counter of installs. The counter keeps one number and nothing about visitors.
- * Version: 1.0
+ * Version: 1.1
  * Author: Owi Mahn
  * License: MIT
  */
@@ -49,6 +49,30 @@ register_activation_hook( __FILE__, function () {
 	if ( $id && ! is_wp_error( $id ) && $template ) {
 		update_post_meta( $id, '_wp_page_template', $template );
 	}
+} );
+
+/* What a link to the page shows: the theme's header writes the same picture and text for every page, so they are changed here for this one. */
+add_action( 'template_redirect', function () {
+	if ( ! is_page( 'ghost-beat' ) ) {
+		return;
+	}
+	ob_start( function ( $h ) {
+		$d = 'A step sequencer for the M-VAVE FM-1 synthesizer in which every step has its own chance. Install it from the browser.';
+		$new = array(
+			'og:image'       => plugins_url( 'files/ghost-beat-preview.png', __FILE__ ),
+			'og:title'       => 'Ghost Beat',
+			'og:description' => $d,
+			'og:locale'      => 'en_US',
+			'description'    => $d,
+		);
+		foreach ( $new as $k => $v ) {
+			$r = preg_replace_callback( '/(<meta\s[^>]*(?:property|name)="' . preg_quote( $k, '/' ) . '"[^>]*content=")[^"]*/i', function ( $m ) use ( $v ) {
+				return $m[1] . esc_attr( $v );
+			}, $h );
+			$h = null === $r ? $h : $r;
+		}
+		return $h;
+	} );
 } );
 
 add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), function ( $links ) {
