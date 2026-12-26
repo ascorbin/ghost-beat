@@ -10,5 +10,6 @@
   "sounds": "own: every sound is worked out on the FM-1, no samples and no banks",
   "devices": [
     "m-vave-fm-1"
-  ]
+  ],
+  "verify": "hub-244e3a64"
 }
