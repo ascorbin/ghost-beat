@@ -524,7 +524,7 @@ static void mixer(void)
         if (!(l & 7)) { if (l >> 3 == GR) g_inv(GN[l >> 3], 3, y + 5, 1, BLUE, 0); else text(GN[l >> 3], 5, y + 5, MID); }
         w = (int)(v * 19 + 0.5f);
         if (on) g_fill(x, y, 21, 17, LIT);
-        else { g_box(x, y, 21, 17, n ? (q ? DIM : BLUE) : DIM); if (n && !q) g_fill(x + 1, y + 12, w, 4, BLUE); if (q) g_line((f32)x, (f32)y + 16, (f32)x + 20, (f32)y, MID); }
+        else { g_box(x, y, 21, 17, n ? (q ? DIM : BLUE) : DIM); if (!q) g_fill(x + 1, y + 12, w, 4, n ? BLUE : DIM); if (q) g_line((f32)x, (f32)y + 16, (f32)x + 20, (f32)y, MID); }
         if (n && !q) { char s[4]; g_num(s, n); g_text(s, x + 11, y + 3, 1, on ? BG : BLUE, 1); }
         if (l == sel) g_box(x - 2, y - 2, 25, 21, LIT);
     }
@@ -681,26 +681,29 @@ static void press(int k, int held)
     else open(HOME);
 }
 static void reset_lane(int l) { int d = P->l[l].div, n = P->l[l].len; Lane t; lane_new(&t, l); t.div = (uint8_t)d; t.len = (uint8_t)n; P->l[l] = t; }
-static void demos(void)
+static void factory(void)                           /* as it came: the four demos in 1 to 4, 5 to 8 empty, everything by the first one, stopped */
 {
-    Pt *o = P == gb_buf ? gb_buf + 1 : gb_buf;
+    Pt *o;
     int i;
-    eng_next(0, 0);
-    for (i = 0; i < 4; i++) { pat_new(o, i + 1); if (i != gb_cur) { pkn[i] = pat_pack(pk[i], o); gen[i]++; } }
-    if (gb_cur < 4) { pat_new(P, gb_cur + 1); gen[gb_cur]++; un_n = 0; }
+    eng_play(0); rec = 0; eng_next(0, 0); sync();
+    o = P == gb_buf ? gb_buf + 1 : gb_buf;
+    for (i = 0; i < 8; i++) { pat_new(o, i < 4 ? i + 1 : 0); pkn[i] = pat_pack(pk[i], o); gen[i]++; }
+    pat_new(P, gb_cur < 4 ? gb_cur + 1 : 0);
+    urgent = 0xFF; un_n = 0;
+    opt[0] = 4; opt[1] = opt[2] = opt[3] = opt[4] = 0; eng_cap(1); eng_bend = eng_wheel = 0; eng_fill = 0; gb_solo = -1; gb_bright = 100; g_bright(100);
+    pattern(0); sel = cur = oct = 0; open(HOME);
 }
-/* SAVE: a tap saves; held it goes back to how things came, further the longer: the instrument (0.9 s), its group (2.2 s), everything
- * and the four demos (4 s). REC: down it records or stops; held it clears this lane (1.6 s), then the whole pattern (3.2 s). EDIT held, 4: undo */
+/* SAVE: a tap saves; held it goes back to how things came, further the longer: the instrument (0.9 s), its group (2.2 s), everything:
+ * the four demos come back, patterns 5 to 8 are empty (4 s). REC: down it records or stops; held it clears this lane (1.6 s), then the whole pattern (3.2 s). EDIT held, 4: undo */
 static uint8_t rec_was, play_was;
 static void save_hold(uint32_t h)
 {
     int i;
     if (sb.done == 0 && h > 900u) { sb.done = 1; keep(); reset_lane(sel); touched(); t2(INST[sel].name, " RESET"); }
     else if (sb.done == 1 && h > 2200u) { sb.done = 2; for (i = 0; i < 8; i++) reset_lane(GR * 8 + i); touched(); t2(GN[GR], " RESET"); }
-    else if (sb.done == 2 && h > 3000u && h < 4000u) gb_toast("HOLD ON: ALL + DEMOS");
+    else if (sb.done == 2 && h > 3000u && h < 4000u) gb_toast("HOLD ON: DELETES ALL");
     else if (sb.done == 2 && h >= 4000u) {
-        sb.done = 3; demos(); if (gb_cur >= 4) { for (i = 0; i < NL; i++) reset_lane(i); touched(); }
-        opt[0] = 4; opt[1] = opt[2] = opt[3] = opt[4] = 0; eng_cap(1); gb_solo = -1; gb_bright = 100; g_bright(100); gb_toast("ALL RESET");
+        sb.done = 3; factory(); gb_toast("ALL RESET");
     }
 }
 static void rec_hold(uint32_t h)

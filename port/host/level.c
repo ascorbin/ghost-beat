@@ -1,4 +1,4 @@
-/* how loud each of the 64 instruments is on its own: core/gains.h is made from this ("gains"), and a table */
+/* how loud each of the 64 instruments is on its own, as a table (tests/calibrate.py makes core/gains.h) */
 #include <stdio.h>
 #include <string.h>
 #include <math.h>

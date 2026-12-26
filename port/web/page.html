@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Ghost Beat v0.02 zum Spielen</title>
+<html lang="de"><head><meta charset="utf-8"><title>Ghost Beat v0.03 zum Spielen</title>
 <meta name="claude:search" content="Spielbare Fassung der Synthesizer-Firmware Ghost Beat für den M-Vave FM-1 im Browser: Step-Sequencer mit 64 Instrumenten in 8 Gruppen, Wahrscheinlichkeit je Schritt, Triolen und Quintolen, Perlin-Noise als LFO. Hellblaue dünne Linien auf Schwarz, Drehregler, Tasten, Klaviatur.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&display=swap">
@@ -23,7 +23,7 @@ canvas{width:100%;aspect-ratio:1;image-rendering:pixelated;display:block;border:
 dl{display:grid;grid-template-columns:minmax(0,15ch) minmax(0,1fr);gap:0 16px;margin:0}dt,dd{margin:0;padding:6px 0;border-bottom:1px solid var(--d)}dt{color:#e4f9ff}
 @media(max-width:640px){main{padding:10px}#dev{grid-template-columns:minmax(0,1fr);padding:8px}#ks{height:120px}#bt button{font-size:12px}dl{grid-template-columns:minmax(0,11ch) minmax(0,1fr)}}
 </style></head><body><main>
-<h1>Ghost Beat v0.02 zum Spielen</h1><p>Derselbe Code wie in der Firmware. Auf den Bildschirm tippen, dann PLAY.</p>
+<h1>Ghost Beat v0.03 zum Spielen</h1><p>Derselbe Code wie in der Firmware. Auf den Bildschirm tippen, dann PLAY.</p>
 <div id="dev"><div style="position:relative"><canvas id="lcd" width="240" height="240" aria-label="Bildschirm von Ghost Beat"></canvas><button id="go">Ton einschalten</button></div>
 <div><div id="kn"></div><div id="bt"></div></div><div id="ks" aria-label="Klaviatur F3 bis G5"></div></div>
 <h2>Schritte</h2><dl>
@@ -44,7 +44,7 @@ dl{display:grid;grid-template-columns:minmax(0,15ch) minmax(0,1fr);gap:0 16px;ma
 <dt>SEQ</dt><dd>Mix aller 64 Instrumente</dd>
 <dt>EDIT</dt><dd>Kopieren, Einfügen, Leeren, Zurücknehmen, Zufall und mehr auf den weißen Tasten</dd>
 <dt>REC</dt><dd>1,6 Sekunden löscht die Spur, 3,2 Sekunden das Pattern</dd>
-<dt>SAVE</dt><dd>Tippen sichert. Halten setzt zurück: Instrument, Gruppe, nach 4 Sekunden alles</dd></dl>
+<dt>SAVE</dt><dd>Tippen sichert. Halten setzt zurück: Instrument, Gruppe, nach 4 Sekunden alles: Demos zurück auf 1 bis 4, 5 bis 8 leer</dd></dl>
 <h2>Am Computer</h2><p>Drehregler ziehen, Mausrad oder Pfeiltasten. A bis Ä sind weiße Tasten, W E R Z U O P Ü schwarze, Leertaste ist PLAY. Die Patterns bleiben in diesem Browser gespeichert.</p>
 </main>
 <script>{

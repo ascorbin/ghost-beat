@@ -139,7 +139,7 @@ static void start(int l, int n, int v, int32_t gate, int live, int at)
     x->last[0] = x->last[1] = 0;
     x->l = (uint8_t)l; x->note = (int16_t)n; x->vel = (f32)v * (1.0f / 127.0f); x->gate = q->shot ? 1 << 30 : gate; x->live = (uint8_t)live; x->start = (uint8_t)at;
     x->stage = 0; x->age = ++ages; x->pitch = (f32)n; x->amp = 0; x->fenv = 1; x->t = 0; x->g1 = 0; x->sw = q->b; x->nl = 1; x->sz = 0; x->hold = 0; x->hc = 0; x->fb = 0; x->n = 0; x->wk = 0; x->wt = 0; x->rp = 0;
-    x->ns = rng(&seed) | 1u; x->ct = 0; x->w = rng(&seed);
+    x->ns = rng(&seed) | 1u; x->ct = q->osc == O_BIT && q->a == 1.0f ? 700u : 0; x->w = rng(&seed);
     for (i = 0; i < 4; i++) x->k[i] = (f32)L->p[i] * 0.01f;
     for (i = 0; i < 5; i++) { x->ph[i] = q->osc == O_SAW || q->osc == O_PULSE || q->osc == O_GRAIN || q->osc == O_VOWEL || (q->osc == O_CHORD) ? rng(&seed) : 0; x->pa[i] = 1; }
     for (i = 0; i < 2; i++) x->s1[i] = x->s2[i] = x->s3[i] = x->s4[i] = 0;
@@ -172,6 +172,7 @@ GB_HOT static void voice_run(Voice *x, int core)
     const Lane *L = &P->l[x->l];
     const uint8_t *E = L->env;
     int c, i, j, st, ch = x->wide ? 2 : 1, hot = x->l >= 8, osc = q->osc;
+    f32 wm = x->l < 8 ? 0.60f : x->l >= 32 && x->l < 40 ? 0.42f : x->l == 55 || x->l == 62 ? 0.45f : 0.0f;
     f32 *A = ta[core], *B = tb[core], kA, kD, kR, sus = (f32)E[2] * 0.01f, lv = lval[x->l], ldep = (f32)L->lfo[0] * 0.01f, lev = 1, pan = (f32)L->fx[2] * 0.02f - 1, lp = 0, lc = 0, ls = 0, ech = (f32)L->fx[0] * 0.01f, rev = (f32)L->fx[1] * 0.01f, vol = (f32)L->fx[3] * 0.01f, pl, pr, dtime;
     int32_t *SA = sa_[core], *SB = sb_[core];
     if (x->tail[0] != 0 || x->tail[1] != 0) {
@@ -332,9 +333,9 @@ GB_HOT static void voice_run(Voice *x, int core)
             break; }
         case O_BIT: {                                /* broken machines: a is which one */
             int m = (int)q->a;
-            uint32_t ph = x->ph[0], w = x->w, ct = x->ct, sh = 1u + (uint32_t)(int32_t)(ks * 7.0f), i2 = in * (m < 2 ? 8u : 1u);
+            uint32_t ph = x->ph[0], w = x->w, ct = x->ct, sh = 1u + (uint32_t)(int32_t)(ks * 7.0f), i2 = in * (m == 1 ? 32u : m == 0 ? 8u : 1u);
             f32 h = x->hold;
-            if (m < 2 && hz > 2700) i2 = in;
+            if (m < 2 && hz > (m ? 650.0f : 2700.0f)) i2 = in;
             for (i = 0; i < CS; i++) {
                 uint32_t p0 = ph;
                 ph += i2;
@@ -402,6 +403,10 @@ GB_HOT static void voice_run(Voice *x, int core)
             for (i = 0; i < CS; i++) { if (--x->hc <= 0) { x->hc = hn; x->hold = (f32)ifloor(A[i] * st_ + 0.5f) * is; } A[i] = x->hold; if (ch == 2) B[i] = (f32)ifloor(B[i] * st_ + 0.5f) * is; }
         }
         d = 1 + kd * kd * 9; dn = 1.1f / (0.45f + 0.55f * d);
+        if (wm > 0) {                                /* overtones for what is low: a small speaker plays them, and the ear hears the bass in them */
+            f32 wg = 1 + 5 * wm, bi = 0.45f * wm, b0 = sclip(bi), dw = 1 / (0.55f + 0.45f * minf(wg, 2.2f));
+            for (j = 0; j < ch; j++) { f32 *O = j ? B : A; for (i = 0; i < CS; i++) O[i] = (sclip(O[i] * wg + bi) - b0) * dw; }
+        }
         {
             f32 pg = hot ? pumpg[c] : 1, pe = hot ? pumpg[c + 1] : 1, a = g0 * pg * dn, dg = (g1 * pe * dn - a) * (1.0f / CS), l = 0, r = 0;
             f32 *Lo = bl[core] + c * CS, *R = br[core] + c * CS, *EE = be[core] + c * CS, *S = bs[core] + c * CS;

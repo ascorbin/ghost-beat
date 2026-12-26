@@ -6,6 +6,7 @@
 #include "gb.h"
 enum { NG = 8, NI = 8, NL = 64, MS = 32 };
 #define PROB_NEW 18                      /* in 5 % */
+#define LEVEL_NEW 90
 #define TPB 53760u                       /* ticks a beat: 840 * 64, so that 1 to 8 steps a beat all fall on whole ticks */
 typedef struct { uint8_t vel, note, prob, rep, gate, ndg; } St;     /* vel 0: empty. prob 0..20 (x 5 %), rep 1..8, gate GATES[], ndg 1..15 (8: on time) */
 enum { L_TO = 9, L_DIV = 14, LSZ = 21 };

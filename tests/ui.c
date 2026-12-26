@@ -51,7 +51,28 @@ int main(void)
     hold(B_HOME_, 500); tap(B_EDIT_); OK(gb_pat_dirty(&u) >= 0, "a copy is there to be saved"); tap(B_HOME_); tap(B_SAVE_);
     OK(gb_pat_dirty(&u) == 4 && u, "SAVE is urgent");
     { static Pt w; w = *P; memcpy(z[0], gb_pat(4, &n[0], &g), 3800); gb_pat_saved(4, g, 1); gb_init(); go(2300); OK(gb_pat_load(4, z[0], n[0]), "loads"); gb_set_current(4 | 100 << 8); OK(!memcmp(&w.l, &P->l, sizeof w.l) && !memcmp(&w.g, &P->g, sizeof w.g) && cnt(35) == 1 && cnt(11) == 5, "after a power-off all is there"); }
-    hold(B_SAVE_, 4300); OK(P->g.used == 1 || P->g.used == 3, "reset"); hold(B_HOME_, 500); keyt(WK[0]); go(100); OK(gb_cur == 0 && (P->g.used & 2), "SAVE 4 s: demo 1 is back"); tap(B_HOME_);
+    { static Pt d; int l, bad_ = 0;                     /* the big reset, from the middle of everything */
+      hold(B_HOME_, 500); keyt(WK[6]); go(60); keyt(WK[0]); tap(B_HOME_); keyt(WK[3]); tap(B_SAVE_); P->l[9].fx[3] = 12; P->l[20].mute = 1; gb_solo = 7; tap(B_PLAY_); go(700); tap(B_REC_); go(300);
+      OK(eng_playing() && gb_recording(), "playing and recording before the reset");
+      gb_button(B_SAVE_, 1); go(3500); OK(gb_cur != 0 || eng_playing(), "3.5 s: not everything yet"); go(900); gb_button(B_SAVE_, 0); go(200);
+      OK(gb_cur == 0 && !eng_playing() && !gb_recording() && gb_solo == -1, "SAVE 4 s: pattern 1, stopped, no solo");
+      for (k = 0; k < 8; k++) { uint32_t q; const void *p; static Pt e; pat_new(&d, k < 4 ? k + 1 : 0); p = gb_pat(k, &q, &g); OK(pat_unpack(&e, p, q), "each one is whole"); for (l = 0; l < NL; l++) { bad_ += e.l[l].fx[3] != 90 || e.l[l].mute; for (i = 0; i < MS; i++) bad_ += e.s[l][i].vel != d.s[l][i].vel; } OK((e.g.used != 0) == (k < 4), "1 to 4 are demos, 5 to 8 empty"); }
+      OK(!bad_, "the demos' steps, every LEVEL 90, nothing muted");
+      for (k = i = 0; k < 20; k++) { int q = gb_pat_dirty(&u); if (q < 0) break; gb_pat(q, &n[0], &g); gb_pat_saved(q, g, 1); i++; } OK(i == 8, "all eight are written at once"); }
+    hold(B_HOME_, 500); for (k = 4; k < 8; k++) { keyt(WK[k]); go(60); OK(gb_cur == k, "an empty one"); for (i = 0; i < NL; i++) if (P->l[i].fx[3] != 90) break; OK(i == NL && !P->g.used, "its mix is 90 all over"); } keyt(WK[0]); go(60); tap(B_HOME_);
+    hold(B_SAVE_, 1000); OK(P->l[0].fx[3] == 90, "SAVE 0.9 s: the instrument, 90 too");
+    /* REC on every grid: a key a little early or late is the step it is nearest to */
+    hold(B_HOME_, 500); keyt(WK[7]); go(60); tap(B_HOME_); tap(B_SEQ_);
+    for (i = 1; i <= 8; i++) for (k = 0; k < 6; k++) {
+        f32 f; int s, want, t = 0;
+        P->l[0].div = (uint8_t)i; P->l[0].len = (uint8_t)(i * 4); for (s = 0; s < MS; s++) P->s[0][s].vel = 0;
+        if (!gb_recording()) { if (eng_playing()) tap(B_PLAY_); tap(B_REC_); }
+        while (t++ < 5000) { gb_render(lr, 256); ms += 6; s = eng_place(0, &f); if (s == (k * 3 + 1) % (i * 4) && (k & 1 ? f > 0.75f : f > 0.15f && f < 0.4f)) break; }
+        want = (s + (k & 1)) % (i * 4); gb_key(5, 1, 100); gb_render(lr, 256); gb_key(5, 0, 0);
+        OK(cnt(0) == 1 && P->s[0][want].vel && P->s[0][want].prob == 18, "REC: the nearest step");
+    }
+    tap(B_PLAY_); tap(B_REC_); { uint32_t e = eng_beat; go(1500); OK(eng_beat > e && gb_recording(), "REC runs on"); } tap(B_REC_); OK(eng_playing() && !gb_recording(), "REC again: only plays"); tap(B_PLAY_);
+    hold(B_HOME_, 500); keyt(WK[0]); go(60); tap(B_HOME_);
     tap(B_PLAY_); go(800); hold(B_HOME_, 500); keyt(WK[1]); OK(gb_cur == 0, "while it plays it waits"); go(2500); OK(gb_cur == 1, "for the bar"); tap(B_HOME_); tap(B_PLAY_);
     /* full: never more than fits */
     hold(B_HOME_, 500); keyt(WK[5]); tap(B_HOME_); for (i = 0; i < 64; i++) { hold(B_EDIT_, 440); keyt(WK[4]); keyt(WK[7]); tap(B_EDIT_); gb_encoder(E_ALGO, 1); if (i % 8 == 7) gb_encoder(E_PRESET, 1); } OK(pat_size(P) <= GB_PAT_MAX && pat_pack(z[1], P), "a full pattern still fits");
