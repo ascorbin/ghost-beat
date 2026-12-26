@@ -1,0 +1,29 @@
+# Ghost Beat's build settings for fm1-base's tools/build.py (../build.sh runs it; the keys are explained at its top)
+name = "ghostbeat"
+id_prefix = "FM-1_1515"        # Ghost Beat's own package identity: dev builds FM-1_151500, releases FM-1_1515XXYYZZ
+usb_manufacturer = "Owi Mahn"
+usb_product = "Ghost Beat"
+o2 = ["../core/*.c"]
+o2_cflags = ["-DGB_DEVICE=1"]
+words = "words.tsv"
+ram_layout = "packed"
+vendored = ["hw/"]
+cpu2 = true
+cpu2_fallback = true
+audio_aside = true
+ble = false
+usb_host = false
+font_trim = true
+font_pack = true
+crash_history = true
+usb_audio_in = true
+usb_audio_out = false
+usb_serial = true
+lcd_panel = true
+title = "Ghost Beat"
+tagline = "A step sequencer in which every step has its own chance"
+licence = "MIT"
+credits = "Ghost Beat stands on fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita, Huegelton Instruments (both MPL-2.0), and on parts of OM-2 by Owi Mahn (MIT). The panel's start-up values were taken from h1 by Jake Handy (MIT)."
+author = "Owi Mahn"
+description = "64 instruments for minimal and experimental music in 8 groups, each with its own grid from quarters over triplets and quintuplets to 32nds, its own length, and a probability for every step. The LFO is a field of Perlin noise."
+tags = ["synth", "sequencer", "experimental"]

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "ghostbeat",
+  "name": "Ghost Beat",
+  "author": "Owi Mahn",
+  "license": "MIT",
+  "tagline": "A step sequencer in which every step has its own chance",
+  "description": "64 instruments for minimal and experimental music in 8 groups, each with its own grid from quarters over triplets and quintuplets to 32nds, its own length, and a probability for every step. The LFO is a field of Perlin noise.",
+  "tags": ["synth", "sequencer", "experimental"],
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "second-core", "velocity", "pressure", "screen-reader"]
+  },
+  "credits": "Ghost Beat stands on fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita, Huegelton Instruments (both MPL-2.0), and on parts of OM-2 by Owi Mahn (MIT). The panel's start-up values were taken from h1 by Jake Handy (MIT)."
+}

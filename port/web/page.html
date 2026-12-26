@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Ghost Beat v0.01 zum Spielen</title>
+<meta name="claude:search" content="Spielbare Fassung der Synthesizer-Firmware Ghost Beat für den M-Vave FM-1 im Browser: Step-Sequencer mit 64 Instrumenten in 8 Gruppen, Wahrscheinlichkeit je Schritt, Triolen und Quintolen, Perlin-Noise als LFO. Hellblaue dünne Linien auf Schwarz, Drehregler, Tasten, Klaviatur.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--b:#82dcff;--m:#4ba3cc;--d:#1a5270}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#000307;color:var(--b);font:400 16px/1.5 "Barlow Semi Condensed",system-ui,sans-serif;touch-action:manipulation}
+main{max-width:980px;margin:auto;padding:16px}h1{font-weight:500;font-size:32px;line-height:1.05;margin:4px 0 4px}h2{font-weight:500;font-size:20px;margin:28px 0 8px;border-top:1px solid var(--d);padding-top:14px}p{margin:0 0 12px;max-width:66ch}
+#dev{border:1px solid var(--m);padding:16px;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px}
+canvas{width:100%;aspect-ratio:1;image-rendering:pixelated;display:block;border:1px solid var(--d)}
+#kn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.k{border:0;background:none;color:var(--b);font:inherit;font-size:13px;touch-action:none;cursor:ns-resize;padding:0;display:grid;justify-items:center;gap:3px}
+.k i{width:54px;height:54px;border-radius:50%;border:1px solid var(--b);position:relative}.k i::after{content:"";position:absolute;left:25px;top:4px;width:2px;height:15px;background:#e4f9ff}
+#bt{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}
+#bt button{min-height:44px;border:1px solid var(--m);background:none;color:var(--b);font:500 13px "Barlow Semi Condensed",sans-serif;padding:0;touch-action:none;user-select:none;-webkit-user-select:none}
+#bt button.on{background:var(--b);color:#000307}
+#ks{grid-column:1/-1;position:relative;height:150px;touch-action:none;user-select:none;-webkit-user-select:none}
+#ks button{position:absolute;top:0;border:1px solid var(--m);padding:0;touch-action:none;background:#000307}
+#ks .w{height:100%;width:6.25%}#ks .b{height:58%;width:4%;z-index:1}#ks .lit{background:var(--b)}
+:focus-visible{outline:2px solid #e4f9ff;outline-offset:2px}
+#go{position:absolute;inset:0;border:1px solid var(--b);background:rgba(0,3,7,.8);color:#e4f9ff;font:500 22px "Barlow Semi Condensed",sans-serif;cursor:pointer}
+dl{display:grid;grid-template-columns:minmax(0,15ch) minmax(0,1fr);gap:0 16px;margin:0}dt,dd{margin:0;padding:6px 0;border-bottom:1px solid var(--d)}dt{color:#e4f9ff}
+@media(max-width:640px){main{padding:10px}#dev{grid-template-columns:minmax(0,1fr);padding:8px}#ks{height:120px}#bt button{font-size:12px}dl{grid-template-columns:minmax(0,11ch) minmax(0,1fr)}}
+</style></head><body><main>
+<h1>Ghost Beat v0.01 zum Spielen</h1><p>Derselbe Code wie in der Firmware. Auf den Bildschirm tippen, dann PLAY.</p>
+<div id="dev"><div style="position:relative"><canvas id="lcd" width="240" height="240" aria-label="Bildschirm von Ghost Beat"></canvas><button id="go">Ton einschalten</button></div>
+<div><div id="kn"></div><div id="bt"></div></div><div id="ks" aria-label="Klaviatur F3 bis G5"></div></div>
+<h2>Schritte</h2><dl>
+<dt>Weiße Tasten</dt><dd>Schritte 1 bis 16 setzen und löschen, OCT+ zeigt 17 bis 32. Ein neuer Schritt kommt mit 90 %.</dd>
+<dt>Taste halten</dt><dd>KNOB 1 bis 4 gelten für diesen Schritt: Note, Lautstärke, Wahrscheinlichkeit, Wiederholung</dd>
+<dt>Rahmen auf leerem Feld</dt><dd>KNOB 1 bis 4 gelten für alle Schritte der Spur (ALL). SELECT bewegt den Rahmen.</dd>
+<dt>Schwarze Tasten</dt><dd>1 bis 8 Instrument, 9 Mute, 10 Solo, 11 halten: alles kommt sicher (FILL)</dd>
+<dt>PRESETS, ALGORITHM</dt><dd>Gruppe, Instrument</dd>
+<dt>SEQ</dt><dd>Eine Spur groß. Die Tasten spielen Töne, REC nimmt auf.</dd>
+<dt>SEQ noch einmal</dt><dd>Raster (T Triolen, Q Quintolen, S Septolen), Länge, gleichmäßig verteilte Schläge, Verschieben</dd></dl>
+<h2>Klang und Zufall</h2><dl>
+<dt>SEL, ENV, FX</dt><dd>Klang, Hüllkurve, Echo und Raum</dd>
+<dt>LFO</dt><dd>Perlin-Noise. Die 8 Instrumente einer Gruppe sind 8 Layer im selben Feld. SPREAD 0: alle bewegen sich gleich.</dd>
+<dt>ARP</dt><dd>GHOST: Wahrscheinlichkeit der ganzen Spur, leise Geisterschläge, Tonhöhe und Timing locker</dd>
+<dt>GLO</dt><dd>Tempo, Swing, Filter, Pump. SELECT blättert weiter: Raum, Tonleiter, System</dd></dl>
+<h2>Halten</h2><dl>
+<dt>HOME</dt><dd>Acht Patterns, 1 bis 4 sind Demos: gerade, Triolen, Quintolen, ungleiche Längen. EDIT kopiert ins nächste freie.</dd>
+<dt>SEQ</dt><dd>Mix aller 64 Instrumente</dd>
+<dt>EDIT</dt><dd>Kopieren, Einfügen, Leeren, Zurücknehmen, Zufall und mehr auf den weißen Tasten</dd>
+<dt>REC</dt><dd>1,6 Sekunden löscht die Spur, 3,2 Sekunden das Pattern</dd>
+<dt>SAVE</dt><dd>Tippen sichert. Halten setzt zurück: Instrument, Gruppe, nach 4 Sekunden alles</dd></dl>
+<h2>Am Computer</h2><p>Drehregler ziehen, Mausrad oder Pfeiltasten. A bis Ä sind weiße Tasten, W E R Z U O P Ü schwarze, Leertaste ist PLAY. Die Patterns bleiben in diesem Browser gespeichert.</p>
+</main>
+<script>{
+const B64="@@WASM@@",$=i=>document.getElementById(i),BN=['FX','SEL','ENV','LFO','EDIT','GLO','HOME','SAVE','ARP','SEQ','PLAY','REC','OCT-','OCT+'],EN=['SELECT','ALGORITHM','PRESETS','VOLUME','KNOB 1','KNOB 2','KNOB 3','KNOB 4'],ID=[0,1,2,-1,3,4,5,6];
+const ctx=$('lcd').getContext('2d'),img=ctx.createImageData(240,240),px=new Uint32Array(img.data.buffer);let x,mem,ac,vol=.8,running=0;
+const rot=new Array(8).fill(0),turn=(i,n)=>{rot[i]+=n*14;kn[i].firstChild.style.transform=`rotate(${rot[i]}deg)`;if(ID[i]<0)vol=Math.max(0,Math.min(1,vol+n*.04));else x?.enc(ID[i],n)};
+$('kn').innerHTML=EN.map(n=>`<button class="k" aria-label="${n}"><i></i>${n}</button>`).join('');const kn=[...$('kn').children];
+kn.forEach((k,i)=>{let y=null,acc=0;k.onpointerdown=e=>{y=e.clientY;acc=0;k.setPointerCapture(e.pointerId)};k.onpointermove=e=>{if(y==null)return;acc+=y-e.clientY;y=e.clientY;const n=Math.trunc(acc/7);if(n){acc-=n*7;turn(i,n)}};k.onpointerup=k.onpointercancel=()=>y=null;k.addEventListener('wheel',e=>{e.preventDefault();turn(i,e.deltaY<0?1:-1)},{passive:false});k.onkeydown=e=>{const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();turn(i,d)}}});
+$('bt').innerHTML=BN.map(n=>`<button class="${n.toLowerCase()}">${n}</button>`).join('');const bt=[...$('bt').children];
+bt.forEach((b,i)=>{const d=e=>{e.preventDefault();start();b.setPointerCapture?.(e.pointerId);x?.btn(i,1)},u=()=>x?.btn(i,0);b.onpointerdown=d;b.onpointerup=b.onpointercancel=u;b.onkeydown=e=>{if((e.key==='Enter')&&!e.repeat)x?.btn(i,1)};b.onkeyup=e=>{if(e.key==='Enter')x?.btn(i,0)}});
+const WH=[0,2,4,6,7,9,11,12,14,16,18,19,21,23,24,26],K=[];for(let k=0,w=0;k<27;k++){const b=document.createElement('button'),wh=WH.includes(k);b.className=wh?'w':'b';b.tabIndex=-1;b.style.left=(wh?w*6.25:w*6.25-2)+'%';if(wh)w++;$('ks').append(b);K.push(b)}
+{const at=new Map,hit=e=>K.indexOf(document.elementFromPoint(e.clientX,e.clientY)),dn=(id,k,e)=>{if(k<0)return;const r=K[k].getBoundingClientRect();x?.key(k,1,Math.round(50+77*Math.min(1,(e.clientY-r.top)/r.height)));at.set(id,k)},up=id=>{if(at.has(id)){x?.key(at.get(id),0,0);at.delete(id)}};$('ks').onpointerdown=e=>{e.preventDefault();start();$('ks').setPointerCapture(e.pointerId);dn(e.pointerId,hit(e),e)};$('ks').onpointermove=e=>{if(!at.has(e.pointerId))return;const k=hit(e);if(k>=0&&k!==at.get(e.pointerId)){up(e.pointerId);dn(e.pointerId,k,e)}};$('ks').onpointerup=$('ks').onpointercancel=e=>up(e.pointerId)}
+const PC={KeyA:0,KeyW:1,KeyS:2,KeyE:3,KeyD:4,KeyR:5,KeyF:6,KeyG:7,KeyY:8,KeyH:9,KeyU:10,KeyJ:11,KeyK:12,KeyO:13,KeyL:14,KeyP:15,Semicolon:16,BracketLeft:17,Quote:18};
+addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey)return;if(e.code==='Space'){e.preventDefault();start();x?.btn(10,1);x?.btn(10,0)}else if(e.code in PC){start();x?.key(PC[e.code],1,100)}});addEventListener('keyup',e=>{if(e.code in PC)x?.key(PC[e.code],0,0)});
+let at=0,ahead=.1;    /* (a slow computer: further ahead each time it was late) */
+/* the sound is worked out ahead and handed over in pieces with their own time: a slow picture cannot tear it */
+function pump(){if(!ac||ac.state!=='running')return;const t=ac.currentTime,lead=document.hidden?1.6:ahead;if(at<t+.004){if(at)ahead=Math.min(.35,ahead+.04);at=t+.03}let g=0;while(at<t+lead&&g++<300){const b=ac.createBuffer(2,512,44100),L=b.getChannelData(0),R=b.getChannelData(1);for(let k=0;k<2;k++){const a=new Int32Array(x.memory.buffer,x.audio(),512);for(let i=0;i<256;i++){L[k*256+i]=a[2*i]/8388608;R[k*256+i]=a[2*i+1]/8388608}}const n=ac.createBufferSource();n.buffer=b;n.connect(amp);n.start(at);at+=512/44100}amp.gain.value=vol*vol*1.6}
+let amp;
+function start(){if(ac||!x)return;$('go').remove();ac=new AudioContext({sampleRate:44100,latencyHint:'interactive'});amp=ac.createGain();amp.connect(ac.destination);ac.resume().then(()=>{x.restart();at=0;pump()});setInterval(pump,8)}
+$('go').onclick=start;
+const key='ghostbeat-pat',load=()=>{for(let i=0;i<8;i++)try{const s=localStorage.getItem(key+i);if(!s)continue;const b=Uint8Array.from(atob(s),c=>c.charCodeAt(0));if(b.length>4000)continue;new Uint8Array(x.memory.buffer).set(b,x.buf());x.tput(i,b.length)}catch{}},save=()=>{const i=x.tdirty();if(i<0)return;const n=x.tget(i);try{localStorage.setItem(key+i,btoa(String.fromCharCode(...new Uint8Array(x.memory.buffer,x.buf(),n))))}catch{}};
+let last=0,ls=0;function loop(ms){requestAnimationFrame(loop);if(document.hidden||ms-last<30)return;last=ms;const p=new Uint8Array(x.memory.buffer,x.frame(ms>>>0),115200);for(let i=0;i<57600;i++){const v=p[2*i]<<8|p[2*i+1],r=v>>11,g=v>>5&63,b=v&31;px[i]=0xff000000|(b<<3|b>>2)<<16|(g<<2|g>>4)<<8|(r<<3|r>>2)}ctx.putImageData(img,0,0);pump();const lb=x.ledb(),lk=x.ledk();bt.forEach((b,i)=>b.classList.toggle('on',!!(lb>>>i&1)));K.forEach((b,i)=>b.classList.toggle('lit',!!(lk>>>i&1)));if(ms-ls>1500){ls=ms;save();try{localStorage.setItem('ghostbeat-opts',x.opts()>>>0)}catch{}}}
+const by=Uint8Array.from(atob(B64),c=>c.charCodeAt(0));WebAssembly.instantiate(by,{}).then(r=>{x=r.instance.exports;x.init();load();try{x.setopts(+localStorage.getItem('ghostbeat-opts')||0)}catch{};requestAnimationFrame(loop)}).catch(e=>{$('go').textContent='Dieser Browser kann Ghost Beat nicht starten: '+e.message});
+}</script></body></html>

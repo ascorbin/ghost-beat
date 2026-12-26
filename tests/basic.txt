@@ -1,0 +1,33 @@
+# Ghost Beat in fm1-base's simulator: ./build.sh --host, then app/build/host/ghostbeat_host tests/basic.txt app/build/host
+master 4096
+wait 500
+shot splash.png
+wait 2500
+tap PLAY
+wait 2000
+peakreset
+wait 2000
+expect peak_db_min -20
+expect peak_db_max 0
+shot home.png
+tap PLAY
+wait 200
+# pattern 5: two steps, saved, and there after a power-off
+press HOME
+wait 700
+release HOME
+tapkey w4
+wait 300
+tap HOME
+tapkey w2
+tapkey w6
+wait 200
+tap SAVE
+wait 6000
+shot before.png
+power
+wait 3500
+shot after.png
+tap PLAY
+wait 3000
+shot playing.png
