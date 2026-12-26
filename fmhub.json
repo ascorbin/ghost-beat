@@ -1,0 +1,14 @@
+{
+  "author": "Owi Mahn",
+  "what": "A step sequencer for minimal and experimental music in which every step has its own chance. 64 instruments in 8 groups, each with its own grid from quarters over triplets and quintuplets to 32nds, and its own length. The LFO is a field of Perlin noise.",
+  "kinds": [
+    "groove"
+  ],
+  "image": "docs/img/ghost-beat.png",
+  "color": "#82DCFF",
+  "cheat": "https://owimahn.de/ghost-beat/#gb-keys",
+  "sounds": "own: every sound is worked out on the FM-1, no samples and no banks",
+  "devices": [
+    "m-vave-fm-1"
+  ]
+}

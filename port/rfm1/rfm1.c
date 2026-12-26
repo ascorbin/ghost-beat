@@ -32,7 +32,7 @@ void *memmove(void *d, const void *s, size_t_ n)
 }
 
 #ifndef GB_SOURCE_URL
-#define GB_SOURCE_URL "https://owimahn.de"
+#define GB_SOURCE_URL "https://github.com/ascorbin/ghost-beat"
 #endif
 
 /* ---- the ABI's two structs, laid out as fm1core.h (ABI 6) lays them out ---------------------- */

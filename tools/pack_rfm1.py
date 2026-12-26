@@ -99,7 +99,7 @@ wasm = open(os.path.join(root, "build/ghostbeat-core.wasm"), "rb").read()
 mem = check(wasm)
 manifest = {"rfm1": 1, "abi": 6, "id": "ghostbeat", "name": "Ghost Beat", "version": a.version,
             "license": "MIT",
-            "source_url": "https://owimahn.de",
+            "source_url": "https://github.com/ascorbin/ghost-beat" + ("@" + commit if commit else ""),
             "authors": ["Owi Mahn"], "built_by": "Ghost Beat tools/build_rfm1.sh, clang wasm32",
             "memory_mib": mem // (1024 * 1024)}
 credits = """Ghost Beat, a firmware for the M-VAVE FM-1, by Owi Mahn (MIT).

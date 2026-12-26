@@ -7,6 +7,9 @@
   "tagline": "A step sequencer in which every step has its own chance",
   "description": "64 instruments for minimal and experimental music in 8 groups, each with its own grid from quarters over triplets and quintuplets to 32nds, its own length, and a probability for every step. The LFO is a field of Perlin noise.",
   "tags": ["synth", "sequencer", "experimental"],
+  "install": "https://owimahn.de/ghost-beat/",
+  "source": "https://github.com/ascorbin/ghost-beat",
+  "screenshot": "docs/img/ghost-beat.png",
   "hardware": {
     "models": ["FM-1"],
     "flash": ["856014", "B36014"],
